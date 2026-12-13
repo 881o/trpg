@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "霧の遺跡 ― 失われた聖剣を求めて",
+  "short_name": "霧の遺跡",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#173f2f",
+  "theme_color": "#173f2f",
+  "icons": [
+    {
+      "src": "image/icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
