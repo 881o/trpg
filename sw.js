@@ -1,12 +1,14 @@
 const PREFIX = 'shinzai-trpg-';
-const CACHE = PREFIX + 'v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'battle.js', 'scenes.js', 'manifest.webmanifest', 'image/icon.png'];
+const CACHE = PREFIX + 'v2';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'battle.js', 'scenes.js', 'manifest.webmanifest'];
+const IMAGES = ['image/icon.png', 'image/bg.png']; // 無くてもインストールは成功させる
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const TIMEOUT = 4000;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
-    .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+    .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))
+      .then(() => Promise.all(IMAGES.map(u => c.add(u).catch(() => {})))))
     .then(() => self.skipWaiting()));
 });
 

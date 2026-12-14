@@ -100,10 +100,10 @@
   @media (prefers-color-scheme: dark){ .btn-primary{ color:#1c120c; font-weight:900; } }
   .btn-dice{ background:var(--felt-deep); border-color:var(--felt-deep); color:#f2e9c8; width:100%; }
   .btn-dice:hover{ background:var(--felt-deep); opacity:.92; }
-  .mini-dice-row{ display:flex; gap:6px; justify-content:center; margin:12px 0 2px; min-height:40px; }
+  .mini-dice-row{ display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:12px 0 2px; min-height:40px; }
   .mini-die{
-    width:38px; height:38px; border-radius:9px; background:var(--red); color:#fff; display:grid; place-items:center;
-    font-weight:900; font-size:17px; font-variant-numeric:tabular-nums; box-shadow:0 3px 0 rgba(0,0,0,.25);
+    width:30px; height:30px; border-radius:8px; background:var(--red); color:#fff; display:grid; place-items:center;
+    font-weight:900; font-size:15px; font-variant-numeric:tabular-nums; box-shadow:0 3px 0 rgba(0,0,0,.25);
   }
   .mini-die.rolling{ animation:shake .12s infinite; }
   @keyframes shake{ 0%{transform:rotate(-7deg) translateY(0)} 50%{transform:rotate(6deg) translateY(-3px)} 100%{transform:rotate(-4deg) translateY(1px)} }
@@ -145,7 +145,7 @@
   .sheet h3:first-child{ margin-top:0; }
 
   /* story */
-  .story-log{ padding:18px 18px 8px; max-height:560px; overflow-y:auto; scroll-behavior:smooth; }
+  .story-log{ padding:18px 18px 8px; max-height:420px; overflow-y:auto; scroll-behavior:smooth; position:relative; z-index:0; }
   .entry{ margin:0 0 14px; animation:fadein .3s ease; }
   @keyframes fadein{ from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none} }
   @media (prefers-reduced-motion: reduce){ .entry{ animation:none; } .story-log{ scroll-behavior:auto; } }
@@ -158,7 +158,7 @@
   .entry.roll{ font-size:13.5px; border:1px solid var(--gold); background:var(--gold-bg); border-radius:9px; padding:8px 12px; color:var(--ink); }
   .entry.roll .die-face{ display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:var(--red); color:#fff; font-weight:900; margin:0 2px; font-variant-numeric:tabular-nums; vertical-align:-6px; }
   .entry .crit{ color:var(--red); font-weight:900; }
-  .actions{ padding:6px 18px 18px; display:flex; flex-direction:column; gap:9px; }
+  .actions{ padding:10px 18px 18px; display:flex; flex-direction:column; gap:9px; position:sticky; bottom:0; z-index:6; background:var(--panel); border-top:1px solid var(--line); border-radius:0 0 var(--radius) var(--radius); }
   .actions .btn{ justify-content:flex-start; text-align:left; width:100%; font-size:15px; }
   .actions .btn .sub{ display:block; font-size:12px; font-weight:500; color:var(--muted); margin-top:1px; }
   .actions .btn-primary{ justify-content:center; text-align:center; }
@@ -166,7 +166,7 @@
   .battle-actions .btn{ justify-content:center; text-align:center; }
 
   /* enemy card */
-  #enemy-card{ display:none; margin:16px 18px 0; border:1.5px solid var(--bad); border-radius:12px; padding:13px 15px; background:var(--panel-2); }
+  #enemy-card{ display:none; position:relative; z-index:1; margin:16px 18px 0; border:1.5px solid var(--bad); border-radius:12px; padding:13px 15px; background:var(--panel-2); }
   #enemy-card.on{ display:flex; gap:14px; align-items:center; }
   #enemy-card .emark{
     width:58px; height:58px; flex:none; border-radius:50%; display:grid; place-items:center;
@@ -198,7 +198,9 @@
   }
   .free-roller button:hover{ background:var(--panel-2); }
   .roll-history{ list-style:none; margin:0; padding:6px 16px 16px; font-size:12.5px; color:var(--ink-2); max-height:190px; overflow-y:auto; }
-  .roll-history li{ display:flex; justify-content:space-between; gap:8px; padding:5px 2px; border-bottom:1px dashed var(--line); font-variant-numeric:tabular-nums; }
+  .roll-history li{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:5px 2px; border-bottom:1px dashed var(--line); font-variant-numeric:tabular-nums; }
+  .roll-history li span{ min-width:0; overflow-wrap:anywhere; }
+  .roll-history li b{ flex:none; white-space:nowrap; }
   .roll-history li b{ color:var(--ink); }
 
   .ending-rank{
@@ -215,13 +217,22 @@
     #screen-create{ grid-template-columns:1fr; }
     .game-grid{ grid-template-columns:1fr; }
     .dice-col{ grid-template-columns:1fr; }
-    .story-log{ max-height:480px; }
+    .story-log{ max-height:380px; }
     .class-grid{ grid-template-columns:1fr; }
     .status-bar{ gap:8px 14px; }
     .meter{ max-width:none; }
   }
 
-  /* ---------- fixes ---------- */
+  /* ---------- 背景画像 ---------- */
+  :root{ --veil:rgba(231,233,224,.55); }
+  @media (prefers-color-scheme: dark){ :root{ --veil:rgba(20,22,18,.68); } }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(var(--veil), var(--veil)), url("image/bg.png") center / cover no-repeat;
+  }
+  footer.note{ width:fit-content; margin-inline:auto; padding:4px 14px; background:var(--panel); color:var(--ink-2); border-radius:99px; }
+
+  /* ---------- レイアウト修正 ---------- */
   .dice-col{ display:flex; flex-direction:column; gap:16px; min-width:0; }
   @media (max-width:1020px){ .dice-col{ display:grid; grid-template-columns:1fr 1fr; } }
   @media (max-width:720px){ .dice-col{ grid-template-columns:1fr; } .story{ order:-1; } }
